@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jiabo Chen — UX Researcher Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg-primary: #0f1117; --bg-secondary: #181a22; --bg-card: #1e2029;
+  --text-primary: #e8e6e3; --text-secondary: #9b9a97; --text-muted: #6b6a68;
+  --accent: #c9a87c; --accent-dim: rgba(201,168,124,0.12);
+  --accent-glow: rgba(201,168,124,0.06);
+  --border: rgba(255,255,255,0.06); --border-light: rgba(255,255,255,0.1);
+  --red-accent: #e06060;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Raleway', -apple-system, sans-serif;
+  background: var(--bg-primary); color: var(--text-primary);
+  line-height: 1.7; -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent); color: var(--bg-primary); }
+
+/* NAV */
+nav { position:fixed;top:0;width:100%;z-index:100;background:rgba(15,17,23,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 2rem; }
+nav .nav-inner { max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:64px; }
+nav .logo { font-family:'Raleway',sans-serif;font-weight:500;font-size:1.2rem;color:var(--text-primary);text-decoration:none;letter-spacing:-0.02em; }
+nav .nav-links { display:flex;gap:2rem;list-style:none; }
+nav .nav-links a { color:var(--text-primary);text-decoration:none;font-size:0.875rem;font-weight:600;letter-spacing:0.02em;transition:color 0.3s; }
+nav .nav-links a:hover { color:var(--accent); }
+
+/* HERO */
+.hero { min-height:100vh;display:flex;align-items:center;padding:0 2rem;position:relative;overflow:hidden; }
+.hero::before { content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,var(--accent-glow),transparent 70%);pointer-events:none; }
+.hero-inner { max-width:1200px;margin:0 auto;width:100%; }
+.hero-tag { font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s ease forwards 0.2s;font-weight:700; }
+.hero h1 { font-family:'Raleway',sans-serif;font-weight:400;font-size:clamp(2.5rem,5.5vw,4.5rem);line-height:1.15;color:var(--text-primary);margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s ease forwards 0.4s; }
+.hero h1 em { font-style:italic;color:var(--accent); }
+.hero-desc { font-size:1.1rem;color:var(--text-secondary);max-width:900px;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.8s ease forwards 0.6s; }
+.hero-links { display:flex;gap:1.5rem;align-items:center;opacity:0;animation:fadeUp 0.8s ease forwards 0.8s; }
+.hero-links a { color:var(--text-secondary);text-decoration:none;font-size:0.875rem;padding:0.6rem 1.4rem;border:1px solid var(--border-light);border-radius:6px;transition:all 0.3s; }
+.hero-links a:hover { border-color:var(--accent);color:var(--accent); }
+.hero-links a.primary { background:var(--accent);color:var(--bg-primary);border-color:var(--accent);font-weight:500; }
+.hero-links a.primary:hover { background:#d4b68e; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION */
+section { padding:6rem 2rem; }
+.section-inner { max-width:1200px;margin:0 auto; }
+.section-label { font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem; }
+.section-title { font-family:'Raleway',sans-serif;font-weight:400;font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:3rem;color:var(--text-primary); }
+
+/* CASE CARDS - 5 cards grid */
+.case-grid { display:grid;grid-template-columns:1fr 1fr;gap:1.5rem; }
+.case-card { background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.4s ease;cursor:pointer;text-decoration:none;color:inherit;display:block; }
+.case-card:hover { border-color:var(--border-light);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+.case-card.coming-soon { opacity:0.6; cursor:default; }
+.case-card.coming-soon:hover { transform:none; box-shadow:none; }
+.case-thumb { width:100%;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:var(--bg-secondary);color:var(--accent);font-family:'Raleway',sans-serif;font-size:1.2rem;text-align:center;padding:1.5rem;line-height:1.3;position:relative;overflow:hidden; }
+.case-thumb-img { background-size:cover;background-position:center;color:transparent; }
+.case-thumb-img .case-thumb-label { position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.65);color:var(--accent);font-family:'Raleway',sans-serif;font-size:1.2rem;opacity:0;transition:opacity 0.35s ease; }
+.case-thumb-img:hover .case-thumb-label { opacity:1; }
+.case-info { padding:1.5rem; }
+.case-company { font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:0.4rem; }
+.case-info h3 { font-family:'Raleway',sans-serif;font-weight:400;font-size:1.15rem;margin-bottom:0.6rem;line-height:1.3; }
+.case-info p { font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem; }
+.case-tags { display:flex;flex-wrap:wrap;gap:0.4rem; }
+.case-tags span { font-size:0.7rem;padding:0.25rem 0.65rem;background:var(--accent-dim);color:var(--accent);border-radius:100px; }
+.coming-badge { display:inline-block;font-size:0.75rem;color:var(--text-muted);font-style:italic;margin-top:0.5rem; }
+
+/* CASE DETAIL */
+.case-detail { display:none;padding:4rem 2rem;background:var(--bg-secondary);border-top:1px solid var(--border); }
+.case-detail.active { display:block;animation:fadeIn 0.5s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.case-detail-inner { max-width:1000px;margin:0 auto;padding-top:2.5rem; }
+.case-back { display:inline-flex;align-items:center;gap:0.5rem;color:var(--accent);text-decoration:none;font-size:0.875rem;cursor:pointer;transition:opacity 0.3s;position:fixed;top:3.5rem;left:1.25rem;z-index:100;background:var(--bg-primary);padding:0.5rem 1rem;border-radius:999px;border:1px solid var(--border);backdrop-filter:blur(8px); }
+.case-back:hover { opacity:0.7; }
+.case-detail-inner .case-hero-title { font-family:'Raleway',sans-serif;font-weight:400;font-size:clamp(1.8rem,3vw,2.8rem);margin-bottom:2rem;line-height:1.2; }
+.case-meta { display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.5rem;padding:2rem;background:var(--bg-card);border-radius:12px;margin-bottom:3rem;border:1px solid var(--border); }
+.case-meta-item label { display:block;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-secondary);margin-bottom:0.25rem;font-weight:600; }
+.case-meta-item span { font-size:0.9rem;color:var(--text-primary); }
+.case-section { margin-bottom:3rem; }
+.case-section h4 { font-family:'Raleway',sans-serif;font-weight:500;font-size:1.3rem;color:var(--accent);margin-bottom:1rem; }
+.case-section p { color:var(--text-secondary);font-size:0.95rem;margin-bottom:0.75rem; }
+.case-section ul { list-style:none;padding:0; }
+.case-section ul li { position:relative;padding-left:1.25rem;margin-bottom:0.6rem;color:var(--text-secondary);font-size:0.93rem; }
+.case-section ul li::before { content:'—';position:absolute;left:0;color:var(--accent); }
+.case-section ul li strong { color:var(--text-primary);font-weight:600; }
+.case-img { width:100%;border-radius:12px;margin:1.5rem 0;border:1px solid var(--border); }
+
+/* TABLES */
+.case-table-wrap { overflow-x:auto;margin:1.5rem 0;border-radius:12px;border:1px solid var(--border); }
+.case-table { width:100%;border-collapse:collapse;font-size:0.82rem;min-width:700px; }
+.case-table th { background:var(--bg-card);padding:0.7rem 0.8rem;text-align:left;font-weight:500;color:var(--accent);border-bottom:1px solid var(--border);white-space:nowrap; }
+.case-table td { padding:0.65rem 0.8rem;border-bottom:1px solid var(--border);color:var(--text-secondary);vertical-align:top; }
+.case-table tr:last-child td { border-bottom:none; }
+.stars { color:var(--accent);letter-spacing:1px;white-space:nowrap; }
+.check { color:var(--text-secondary);text-align:center; }
+.check-red { color:var(--red-accent);text-align:center;font-weight:700; }
+.highlight-box { background:var(--accent-dim);border-left:3px solid var(--accent);padding:1.25rem 1.5rem;border-radius:0 8px 8px 0;margin:1.5rem 0; }
+.highlight-box p { color:var(--text-primary) !important;font-size:0.93rem !important;margin:0 !important; }
+.table-note { font-size:0.78rem;color:var(--text-muted);margin-top:0.5rem;font-style:italic; }
+
+/* PAIN CARDS */
+.pain-cards { display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin:1.5rem 0; }
+.pain-card { background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.25rem; }
+.pain-card .pain-num { font-family:'Raleway',sans-serif;font-size:2rem;color:var(--accent);margin-bottom:0.5rem; }
+.pain-card h5 { font-size:0.9rem;font-weight:500;margin-bottom:0.4rem;color:var(--text-primary); }
+.pain-card p { font-size:0.82rem;color:var(--text-muted); }
+
+/* STAT ROW */
+.stat-row { display:flex;gap:2rem;margin:1.5rem 0;flex-wrap:wrap; }
+.stat-item { text-align:center;flex:1;min-width:120px;padding:1.25rem;background:var(--bg-card);border-radius:10px;border:1px solid var(--border); }
+.stat-item .stat-num { font-family:'Raleway',sans-serif;font-size:1.4rem;color:var(--accent); }
+.stat-item .stat-label { font-size:0.8rem;color:var(--text-secondary);margin-top:0.25rem;font-weight:600; }
+
+.reflection-box { background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.5rem 2rem;margin-top:1rem; }
+.reflection-box p { font-size:0.9rem !important;color:var(--text-secondary) !important; }
+
+/* PROCESS FLOW (SmartArt step arrows) */
+.process-flow { display:flex;align-items:stretch;gap:0;margin:1.5rem 0; }
+.flow-step { flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;position:relative; }
+.flow-step .flow-num { display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg-primary);font-weight:700;font-size:0.8rem;margin-bottom:0.75rem; }
+.flow-step .flow-method { font-size:0.9rem;color:var(--accent);font-weight:500;margin-bottom:0.5rem; }
+.flow-step .flow-output { font-size:0.82rem;color:var(--text-secondary);line-height:1.5; }
+.flow-arrow { display:flex;align-items:center;padding:0 0.5rem;color:var(--accent);font-size:1.5rem;flex-shrink:0; }
+
+/* PROBLEM-SOLUTION PAIRS */
+.ps-grid { display:flex;flex-direction:column;gap:1rem;margin:1.5rem 0; }
+.ps-pair { display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden; }
+.ps-pain { padding:1rem 1.25rem;border-right:1px solid var(--border); }
+.ps-arrow { display:flex;align-items:center;justify-content:center;padding:0 0.75rem;color:var(--accent);font-size:1.2rem;background:var(--accent-dim); }
+.ps-fix { padding:1rem 1.25rem; }
+.ps-pain .ps-label, .ps-fix .ps-label { font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:0.4rem; }
+.ps-pain .ps-dim { font-size:0.82rem;color:var(--accent);font-weight:500;margin-bottom:0.25rem; }
+.ps-pain .ps-text, .ps-fix .ps-text { font-size:0.82rem;color:var(--text-secondary);line-height:1.5; }
+
+/* CATEGORY CARDS (for indicator hierarchies) */
+.cat-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin:1.5rem 0; }
+.cat-card { background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem; }
+.cat-card h6 { font-size:0.85rem;color:var(--accent);font-weight:500;margin-bottom:0.6rem; }
+.cat-card .tag-pills { display:flex;flex-wrap:wrap;gap:0.4rem; }
+.tag-pill { display:inline-block;padding:0.2rem 0.6rem;border-radius:999px;font-size:0.72rem;background:var(--accent-dim);color:var(--text-secondary);border:1px solid var(--border); }
+
+/* METHOD CARDS */
+.method-cards { display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0; }
+.method-card { background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center; }
+.method-card .method-icon { font-size:1.8rem;margin-bottom:0.5rem; }
+.method-card h6 { font-size:0.88rem;color:var(--accent);font-weight:500;margin-bottom:0.4rem; }
+.method-card .method-desc { font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.3rem; }
+.method-card .method-eg { font-size:0.75rem;color:var(--text-muted);font-style:italic; }
+
+/* INFO CARDS ROW */
+.info-cards { display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:1.5rem 0; }
+.info-card { background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center; }
+.info-card .info-label { font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:0.3rem; }
+.info-card .info-value { font-size:0.9rem;color:var(--text-primary);font-weight:500; }
+
+/* DECISION TREE */
+.decision-tree { margin:1.5rem 0;text-align:center; }
+.dt-root { display:inline-block;background:var(--accent);color:var(--bg-primary);font-weight:600;font-size:0.85rem;padding:0.75rem 1.5rem;border-radius:10px;margin-bottom:0.25rem; }
+.dt-root-sub { font-size:0.75rem;color:var(--text-muted);margin-bottom:0.5rem; }
+.dt-connector { width:2px;height:20px;background:var(--accent);margin:0 auto; }
+.dt-branches { display:flex;justify-content:center;gap:1.5rem;position:relative;padding-top:1.5rem; }
+.dt-branches::before { content:'';position:absolute;top:0;left:calc(50% - 40%);width:80%;height:2px;background:var(--accent); }
+.dt-branch { flex:0 0 180px;position:relative; }
+.dt-branch::before { content:'';position:absolute;top:-1.5rem;left:50%;width:2px;height:1.5rem;background:var(--accent); }
+.dt-branch-box { background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:0.75rem;font-size:0.8rem; }
+.dt-branch-box .dt-score { font-size:0.72rem;color:var(--accent);font-weight:600;margin-bottom:0.25rem; }
+.dt-branch-box .dt-q { font-size:0.78rem;color:var(--text-secondary); }
+.dt-merge { display:flex;justify-content:center;position:relative;padding-top:1.5rem;margin-top:0.5rem; }
+.dt-merge::before { content:'';position:absolute;top:0;left:calc(50% - 40%);width:80%;height:2px;background:var(--accent); }
+.dt-merge-box { position:relative;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:0.75rem 1.5rem;font-size:0.8rem; }
+.dt-merge-box::before { content:'';position:absolute;top:-1.5rem;left:50%;width:2px;height:1.5rem;background:var(--accent);transform:translateX(-50%); }
+
+/* JOURNEY GROUPS */
+/* JOURNEY FLOW (sequential indicators with arrows) */
+.journey-flow { display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem 0.2rem;margin:1.5rem 0;padding:1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:12px; }
+.jf-step { display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 0.85rem;background:var(--accent-dim);border:1px solid rgba(201,168,124,0.2);border-radius:999px;white-space:nowrap; }
+.jf-num { display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--bg-primary);font-size:0.65rem;font-weight:700;flex-shrink:0; }
+.jf-name { font-size:0.8rem;color:var(--text-primary); }
+.jf-arrow { color:var(--accent);font-size:0.9rem;opacity:0.6;flex-shrink:0; }
+
+.journey-groups { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.5rem 0; }
+.journey-group { background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem; }
+.journey-group h6 { font-size:0.82rem;color:var(--accent);font-weight:500;margin-bottom:0.6rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border); }
+.journey-group ul { list-style:none;padding:0;margin:0; }
+.journey-group ul li { font-size:0.78rem;color:var(--text-secondary);padding:0.2rem 0;padding-left:1rem;position:relative; }
+.journey-group ul li::before { content:'›';position:absolute;left:0;color:var(--accent); }
+
+/* PHASE CARDS (for adoption concerns) */
+.phase-cards { display:flex;flex-direction:column;gap:1.5rem;margin:1.5rem 0; }
+.phase-card { background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden; }
+.phase-card-header { background:var(--accent-dim);padding:0.75rem 1.25rem;font-size:0.88rem;font-weight:500;color:var(--accent);border-bottom:1px solid var(--border); }
+.phase-card-body { padding:1rem 1.25rem; }
+.phase-dim { display:grid;grid-template-columns:140px 1fr;gap:0.5rem;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.82rem;align-items:start; }
+.phase-dim:last-child { border-bottom:none; }
+.phase-dim-name { color:var(--text-primary);font-weight:500; }
+.phase-dim-detail { color:var(--text-secondary); }
+.phase-dim-detail .stars { margin-right:0.5rem; }
+.phase-badges { display:inline-flex;gap:0.3rem;margin-left:0.5rem; }
+.phase-badge { display:inline-block;padding:0.1rem 0.4rem;border-radius:4px;font-size:0.65rem;background:var(--accent-dim);color:var(--accent);font-weight:500; }
+
+/* COMPETITIVE COMPARISON */
+.comp-dimension { background:var(--bg-card);border:1px solid var(--border);border-radius:12px;margin-bottom:1.25rem;overflow:hidden; }
+.comp-dim-header { background:var(--accent-dim);padding:0.7rem 1.25rem;font-size:0.9rem;font-weight:600;color:var(--accent);border-bottom:1px solid var(--border); }
+.comp-sub-label { padding:0.5rem 1.25rem 0.25rem;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);border-top:1px solid var(--border); }
+.comp-sub-label:first-of-type { border-top:none; }
+.comp-grid { padding:0 1.25rem 0.5rem; }
+.comp-row { display:flex;align-items:start;gap:1rem;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.03); }
+.comp-row:last-child { border-bottom:none; }
+.comp-feature { flex:0 0 200px;font-size:0.82rem;color:var(--text-primary);font-weight:500; }
+.comp-vs { display:flex;flex-wrap:wrap;gap:0.4rem;flex:1; }
+.comp-tag { display:inline-block;padding:0.25rem 0.7rem;border-radius:6px;font-size:0.75rem; }
+.comp-tag.win { background:rgba(80,180,80,0.12);color:#6ecf6e;border:1px solid rgba(80,180,80,0.2); }
+.comp-tag.lose { background:rgba(200,80,80,0.08);color:#b07070;border:1px solid rgba(200,80,80,0.15); }
+.comp-tag.tie { background:var(--accent-dim);color:var(--accent);border:1px solid rgba(201,168,124,0.15); }
+.comp-tag.neutral { background:rgba(255,255,255,0.04);color:var(--text-secondary);border:1px solid var(--border); }
+
+/* PHONE MOCKUP */
+.phone-showcase { display:flex;justify-content:center;gap:3rem;margin:2rem 0;flex-wrap:wrap; }
+.phone-showcase-item { text-align:center; }
+.phone-showcase-item .phone-caption { font-size:0.82rem;color:var(--accent);font-weight:500;margin-top:1rem; }
+.phone-frame { position:relative;width:220px;padding:12px 12px 18px;background:linear-gradient(145deg,#2a2a2e,#1a1a1e);border-radius:28px;border:2px solid rgba(255,255,255,0.1);box-shadow:0 8px 32px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.05); }
+.phone-frame::before { content:'';display:block;width:60px;height:5px;background:rgba(255,255,255,0.12);border-radius:999px;margin:0 auto 8px; }
+.phone-frame img { width:100%;border-radius:16px;display:block; }
+
+/* SCREENSHOT COMPARISON */
+.screenshot-row { display:flex;gap:1rem;margin:1.5rem 0;overflow-x:auto; }
+.screenshot-item { flex:0 0 auto;text-align:center; }
+.screenshot-item img { width:220px;border-radius:12px;border:1px solid var(--border); }
+.screenshot-item .screenshot-label { font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem; }
+.screenshot-pair { display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1.5rem 0; }
+.screenshot-pair-item { text-align:center; }
+.screenshot-pair-item h6 { font-size:0.85rem;color:var(--accent);margin-bottom:0.75rem;font-weight:500; }
+.screenshot-pair-item .phones { display:flex;gap:0.75rem;justify-content:center; }
+.screenshot-pair-item .phones img { width:180px;border-radius:12px;border:1px solid var(--border); }
+.screenshot-pair-item p { font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem; }
+
+/* ABOUT */
+.about-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start; }
+.about-text p { color:var(--text-secondary);font-size:0.95rem;margin-bottom:1rem; }
+.skills-grid { display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem; }
+.skills-grid span { font-size:0.8rem;padding:0.4rem 1rem;background:var(--accent-dim);color:var(--accent);border-radius:100px;border:1px solid rgba(201,168,124,0.15); }
+.experience-list { display:flex;flex-direction:column;gap:1.5rem; }
+.exp-item { padding:1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:12px; }
+.exp-item .exp-date { font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem; }
+.exp-item h4 { font-size:1rem;font-weight:500;margin-bottom:0.15rem; }
+.exp-item .exp-company { color:var(--accent);font-size:0.875rem; }
+
+/* CONTACT */
+.contact-section { text-align:center;padding:6rem 2rem 4rem; }
+.contact-section .section-title { margin-bottom:1rem; }
+.contact-section p { color:var(--text-secondary);margin-bottom:2.5rem;font-size:1rem; }
+.contact-links { display:flex;gap:1rem;justify-content:center; }
+.contact-links a { padding:0.7rem 2rem;border:1px solid var(--border-light);border-radius:8px;color:var(--text-secondary);text-decoration:none;font-size:0.9rem;transition:all 0.3s; }
+.contact-links a:hover { border-color:var(--accent);color:var(--accent); }
+
+footer { padding:2rem;text-align:center;border-top:1px solid var(--border);color:var(--text-muted);font-size:0.8rem; }
+
+section[id] { scroll-margin-top:80px; }
+
+@media (max-width:900px) {
+  .case-grid { grid-template-columns:1fr 1fr; }
+  .about-grid { grid-template-columns:1fr;gap:2rem; }
+  .pain-cards { grid-template-columns:1fr; }
+  .screenshot-pair { grid-template-columns:1fr; }
+}
+@media (max-width:600px) {
+  .case-grid { grid-template-columns:1fr; }
+  nav .nav-links { gap:1rem; }
+  .hero-links { flex-wrap:wrap; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo" onclick="showHome(event)">Jiabo Chen</a>
+    <ul class="nav-links">
+      <li><a href="#work" onclick="showHome(event)">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <p class="hero-tag">UX Researcher</p>
+    <h1>Researcher by training,<br>builder by <em>curiosity</em></h1>
+    <p class="hero-desc">I'm Cass, a UX Researcher with 6+ years across travel, fintech, and market research.<br>Rigorous in method, curious about people.<br>Currently building a philosophy learning app, proving researchers can ship products too.</p>
+    <div class="hero-links">
+      <a href="#work" class="primary" onclick="showHome(event)">View Case Studies</a>
+      <a href="#contact">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES OVERVIEW - 5 CARDS -->
+<section id="work">
+  <div class="section-inner">
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Case Studies</h2>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;margin-bottom:3rem;text-align:center;">
+      <div><div style="font-size:2rem;font-weight:300;color:var(--accent);">6+</div><div style="font-size:0.8rem;color:var(--text-secondary);">Years of Experience</div></div>
+      <div><div style="font-size:2rem;font-weight:300;color:var(--accent);">50+</div><div style="font-size:0.8rem;color:var(--text-secondary);">Research Projects</div></div>
+      <div><div style="font-size:2rem;font-weight:300;color:var(--accent);">200+</div><div style="font-size:0.8rem;color:var(--text-secondary);">Countries Covered</div></div>
+      <div><div style="font-size:2rem;font-weight:300;color:var(--accent);">4M+</div><div style="font-size:0.8rem;color:var(--text-secondary);">Users Researched</div></div>
+      <div><div style="font-size:2rem;font-weight:300;color:var(--accent);">3</div><div style="font-size:0.8rem;color:var(--text-secondary);">Industries</div></div>
+    </div>
+    <div class="case-grid">
+
+      <!-- 1. User Persona & Segmentation -->
+      <a class="case-card" onclick="showCase('case1')">
+        <div class="case-thumb case-thumb-img" style="background-image:url('images/case1cover.png');"><span class="case-thumb-label">User Persona<br>&amp; Segmentation</span></div>
+        <div class="case-info">
+          <p class="case-company">Gate.io — Crypto Exchange</p>
+          <h3>User Personas and Experience Optimization</h3>
+          <p>10,000+ survey responses and 30+ interviews across 10 countries to build user segmentation.</p>
+          <div class="case-tags"><span>Survey</span><span>In-depth Interview</span><span>Personas</span></div>
+        </div>
+      </a>
+
+      <!-- 2. Usability Research -->
+      <a class="case-card" onclick="showCase('case2')">
+        <div class="case-thumb case-thumb-img" style="background-image:url('images/case2cover.png');"><span class="case-thumb-label">Usability<br>Research</span></div>
+        <div class="case-info">
+          <p class="case-company">Trip.com — Travel Platform</p>
+          <h3>Optimizing Group Tour Product Information</h3>
+          <p>Usability testing to reduce CS inquiries and improve the booking experience.</p>
+          <div class="case-tags"><span>Usability Testing</span><span>SUS</span><span>Think-aloud</span></div>
+        </div>
+      </a>
+
+      <!-- 3. Competitive Analysis -->
+      <a class="case-card" onclick="showCase('case3')">
+        <div class="case-thumb case-thumb-img" style="background-image:url('images/comp.png')"><span class="case-thumb-label">Competitive<br>Analysis</span></div>
+        <div class="case-info">
+          <p class="case-company">Trip.com — Train Tickets</p>
+          <h3>Train Ticket Product Competitive Analysis</h3>
+          <p>Systematic benchmarking framework with multi-level indicators across the full user journey.</p>
+          <div class="case-tags"><span>Competitive Testing</span><span>Scoring System</span><span>Benchmarking</span></div>
+        </div>
+      </a>
+
+      <!-- 4. NPS Research -->
+      <a class="case-card" onclick="showCase('case4')">
+        <div class="case-thumb case-thumb-img" style="background-image:url('images/case4cover.png')"><span class="case-thumb-label">NPS<br>Research</span></div>
+        <div class="case-info">
+          <p class="case-company">Trip.com — Multiple BUs</p>
+          <h3>Quarterly NPS Research &amp; Experience Monitoring</h3>
+          <p>Ongoing quarterly NPS tracking across flights, hotels, train tickets, group tours, car rental, and more.</p>
+          <div class="case-tags"><span>NPS</span><span>Phone Survey</span><span>Trend Analysis</span></div>
+        </div>
+      </a>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE 1: USER PERSONA ============ -->
+<section class="case-detail" id="case1">
+  <div class="case-detail-inner">
+    <span class="case-back" onclick="showHome()">&#8592; Back to all cases</span>
+    <h2 class="case-hero-title">Gate.io User Personas and Experience Optimization Project</h2>
+    <div class="case-meta">
+      <div class="case-meta-item"><label>Timeline</label><span>3 Months</span></div>
+      <div class="case-meta-item"><label>Role</label><span>UX Researcher</span></div>
+      <div class="case-meta-item"><label>Methods</label><span>Survey &amp; In-depth Interview</span></div>
+      <div class="case-meta-item"><label>Company</label><span>Gate.io</span></div>
+      <div class="case-meta-item"><label>Stakeholders</label><span>Product Team, Design Team, Marketing Team</span></div>
+    </div>
+
+    <div class="case-section"><h4>Research Background</h4>
+      <ul>
+        <li>9-year-old crypto trading platform with no prior large-scale user research</li>
+        <li>Limited understanding of user profiles, investment preferences, and usage experience</li>
+        <li>The company's leadership plans a comprehensive platform upgrade to better serve users and drive user growth</li>
+      </ul>
+    </div>
+
+    <div class="case-section"><h4>Research Objectives</h4>
+      <ul>
+        <li><strong>User Profile &amp; Behaviour Analysis:</strong> Map demographics, investment habits, pain points, and competitor preferences</li>
+        <li><strong>User Segmentation &amp; Decision Drivers:</strong> Segment users and identify platform-choice decision factors per group</li>
+        <li><strong>Feedback Collection &amp; Product Improvement:</strong> Gather feedback to prioritize product improvements</li>
+      </ul>
+    </div>
+
+    <div class="case-section"><h4>Research Challenges</h4>
+      <ul>
+        <li><strong>User diversity:</strong> 4M+ users across 150+ countries with highly varied behaviors — hard to segment with one method</li>
+        <li><strong>No historical data:</strong> No prior research baseline, making it difficult to form hypotheses</li>
+        <li><strong>Cross-regional complexity:</strong> Different legal, regulatory, and cultural contexts complicate data collection and compliance</li>
+      </ul>
+    </div>
+
+    <div class="case-section"><h4>Research Framework</h4>
+      <div class="process-flow">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-method">Quantitative Questionnaires</div>
+          <div class="flow-output">Demographics, investment behaviors, platform habits, pain points, competitor preferences</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-method">In-depth Interviews</div>
+          <div class="flow-output">User segmentation by economic level &amp; crypto knowledge · Gap analysis between concerns &amp; performance · Regional product &amp; marketing insights</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-section"><h4>Research Method 1 : Survey Research</h4>
+      <ul>
+        <li><strong>Target:</strong> All platform users across 200+ countries/regions</li>
+        <li><strong>Distribution:</strong> EDM</li>
+        <li><strong>Sample:</strong> 10,000+ responses (0.25% response rate)</li>
+      </ul>
+      <img src="images/img1.jpg" class="case-img" style="width:50%" alt="Email and questionnaire examples">
+      <p class="table-note">Email &amp; questionnaire examples</p>
+    </div>
+
+    <div class="case-section"><h4>Research Method 2: In-depth Interview</h4>
+      <ul>
+        <li><strong>Method:</strong> Online 1-on-1 in-depth interviews</li>
+        <li><strong>Criteria:</strong> Crypto investors who used multiple competing platforms; diverse age/occupation/education</li>
+        <li><strong>Scope:</strong> Top 10 countries by user base; 30+ users interviewed</li>
+      </ul>
+      <p style="margin-top:1rem"><strong style="color:var(--accent)">Major Interview Topics:</strong></p>
+      <ul>
+        <li><strong>Personal Background:</strong> Life status, interests, and future plans</li>
+        <li><strong>Investment Overview:</strong> Other investments, fund allocation, risk attitude</li>
+        <li><strong>Crypto Journey:</strong> Awareness → first purchase → ongoing trading; motivations and preference shifts</li>
+        <li><strong>Platform Usage:</strong> Platform selection, switching, and retention drivers; pros &amp; cons</li>
+        <li><strong>Information &amp; Trust:</strong> Info sources at each stage; trust levels; active vs. passive discovery</li>
+      </ul>
+    </div>
+
+    <div class="case-section"><h4>Major Findings</h4>
+      <p><strong>User demographic distribution</strong></p>
+      <div class="highlight-box"><p>Typical user: male, 30, bachelor's degree, 2 years' crypto experience, invests under $1,000/year, prefers medium risk, also uses Binance.</p></div>
+      <p style="margin-top:1.5rem"><strong>User segmentation: 5 groups</strong></p>
+      <img src="images/img2.png" class="case-img" style="width:80%" alt="User Segmentation">
+      <img src="images/5types.jpg" class="case-img" style="width:80%; margin-top:0.5rem" alt="5 User Types">
+      <p style="margin-top:0.5rem; font-size:0.8rem; color:var(--text-muted); font-style:italic;">*PPT screenshots have been visually refined using AI to align with the site's design language — all research content and findings are my own.</p>
+      <p style="margin-top:1.5rem"><strong>Typical User Group A Example</strong></p>
+      <img src="images/classa.png" class="case-img" style="width:80%" alt="Class A - Rational White-Collar">
+      <img src="images/typicala.jpeg" class="case-img" style="width:80%; margin-top:0.5rem" alt="Typical User A">
+      <p style="margin-top:1rem"><strong>Localization insights:</strong> Differentiated needs for fiat/local bank card transactions and varying trust in social media platforms across regions.</p>
+    </div>
+
+    <div class="case-section"><h4>Major Findings: Platform Adoption Concerns by User Group</h4>
+      <div class="phase-cards">
+        <div class="phase-card">
+          <div class="phase-card-header">🔍 First Platform Adoption <span style="font-size:0.75rem;opacity:0.7;margin-left:0.5rem">Acquisition</span></div>
+          <div class="phase-card-body">
+            <div class="phase-dim"><div class="phase-dim-name">Reputation</div><div class="phase-dim-detail">Friend/KOL recommendation, online reputation <span class="stars">Gate ★★</span> <span class="stars">Binance ★★★★</span><div class="phase-badges"><span class="phase-badge">A</span><span class="phase-badge">B</span><span class="phase-badge">C</span><span class="phase-badge">D</span><span class="phase-badge">E</span></div></div></div>
+            <div class="phase-dim"><div class="phase-dim-name">Security &amp; Reliability</div><div class="phase-dim-detail">Platform ranking, trading volume &amp; liquidity <span class="stars">Gate ★★</span> <span class="stars">Binance ★★★★★</span><div class="phase-badges"><span class="phase-badge">A</span><span class="phase-badge">B</span><span class="phase-badge">C</span><span class="phase-badge">D</span><span class="phase-badge">E</span></div></div></div>
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-card-header">🚀 New Platform Adoption <span style="font-size:0.75rem;opacity:0.7;margin-left:0.5rem">Acquisition</span></div>
+          <div class="phase-card-body">
+            <div class="phase-dim"><div class="phase-dim-name">Coin Variety</div><div class="phase-dim-detail">Exclusive &amp; new coins <span class="stars">Gate ★★★★★</span> <span class="stars">Binance ★★</span><div class="phase-badges"><span class="phase-badge">A</span><span class="phase-badge">C</span><span class="phase-badge">D</span><span class="phase-badge">E</span></div></div></div>
+            <div class="phase-dim"><div class="phase-dim-name">Economic Benefits</div><div class="phase-dim-detail">Low fees, early listings, promos, high-yield products <span class="stars">Gate ★★</span> <span class="stars">Binance ★★</span><div class="phase-badges"><span class="phase-badge">A</span><span class="phase-badge">B</span><span class="phase-badge" style="background:rgba(200,80,80,0.2);color:#e88;">D</span><span class="phase-badge" style="background:rgba(200,80,80,0.2);color:#e88;">E</span></div></div></div>
+            <div class="phase-dim"><div class="phase-dim-name">Low Threshold</div><div class="phase-dim-detail">Easy withdrawal/recharge, low investment minimums <span class="stars">Gate ★</span> <span class="stars">Binance ★★★</span><div class="phase-badges"><span class="phase-badge" style="background:rgba(200,80,80,0.2);color:#e88;">E</span></div></div></div>
+            <div class="phase-dim"><div class="phase-dim-name">Rich Functions</div><div class="phase-dim-detail">Derivatives, personalized trading, grid trading <span class="stars">Gate ★★★</span> <span class="stars">Binance ★★★</span><div class="phase-badges"><span class="phase-badge">A</span><span class="phase-badge">B</span><span class="phase-badge">D</span><span class="phase-badge">E</span></div></div></div>
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-card-header">💎 Main Platform Adoption <span style="font-size:0.75rem;opacity:0.7;margin-left:0.5rem">Retention</span></div>
+          <div class="phase-card-body">
+            <div class="phase-dim"><div class="phase-dim-name">Security &amp; Reliability</div><div class="phase-dim-detail">Smooth trading, high liquidity, platform stability <span class="stars">Gate ★</span> <span class="stars">Binance ★★★</span><div class="phase-badges"><span class="phase-badge">A</span><span class="phase-badge">B</span><span class="phase-badge" style="background:rgba(200,80,80,0.2);color:#e88;">D</span><span class="phase-badge">E</span></div></div></div>
+            <div class="phase-dim"><div class="phase-dim-name">User-friendliness</div><div class="phase-dim-detail">Simple interface, convenient operation <span class="stars">Gate ★★</span> <span class="stars">Binance ★★★</span><div class="phase-badges"><span class="phase-badge">A</span><span class="phase-badge">B</span><span class="phase-badge">C</span><span class="phase-badge">D</span><span class="phase-badge">E</span></div></div></div>
+            <div class="phase-dim"><div class="phase-dim-name">Economic Benefits</div><div class="phase-dim-detail">Low transaction fees <span class="stars">Gate ★</span> <span class="stars">Binance ★★</span><div class="phase-badges"><span class="phase-badge">A</span><span class="phase-badge">B</span><span class="phase-badge">E</span></div></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="table-note">Red badges indicate the highest-attraction factor for that user group.</p>
+    </div>
+
+    <div class="case-section"><h4>Pain Points vs. Improvement Measures</h4>
+      <div class="ps-grid">
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.25rem;"><strong style="color:var(--accent)">First Platform Adoption</strong></p>
+        <div class="ps-pair"><div class="ps-pain"><div class="ps-label">Pain Point</div><div class="ps-dim">Reputation</div><div class="ps-text">Users never heard of Gate.io — low online visibility</div></div><div class="ps-arrow">→</div><div class="ps-fix"><div class="ps-label">Solution</div><div class="ps-text">Improve Google rankings &amp; social media exposure</div></div></div>
+        <div class="ps-pair"><div class="ps-pain"><div class="ps-label">Pain Point</div><div class="ps-dim">Security</div><div class="ps-text">No clear perception of Gate.io's safety</div></div><div class="ps-arrow">→</div><div class="ps-fix"><div class="ps-label">Solution</div><div class="ps-text">Highlight trading volume &amp; 9-year history on website</div></div></div>
+
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:1rem;margin-bottom:0.25rem;"><strong style="color:var(--accent)">New Platform Adoption</strong></p>
+        <div class="ps-pair"><div class="ps-pain"><div class="ps-label">Pain Point</div><div class="ps-dim">Economic Benefits</div><div class="ps-text">Users unaware of promotions — rarely mentioned</div></div><div class="ps-arrow">→</div><div class="ps-fix"><div class="ps-label">Solution</div><div class="ps-text">Make promo entry more visible, add prompts, categorize activities</div></div></div>
+        <div class="ps-pair"><div class="ps-pain"><div class="ps-label">Pain Point</div><div class="ps-dim">Low Threshold</div><div class="ps-text">Withdrawal &amp; copy-trading thresholds much higher than competitors</div></div><div class="ps-arrow">→</div><div class="ps-fix"><div class="ps-label">Solution</div><div class="ps-text">Lower thresholds to match competitive standards</div></div></div>
+
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:1rem;margin-bottom:0.25rem;"><strong style="color:var(--accent)">Main Platform Adoption</strong></p>
+        <div class="ps-pair"><div class="ps-pain"><div class="ps-label">Pain Point</div><div class="ps-dim">Stability</div><div class="ps-text">System sometimes unstable with delays or bugs</div></div><div class="ps-arrow">→</div><div class="ps-fix"><div class="ps-label">Solution</div><div class="ps-text">Reproduce bad cases, improve system performance</div></div></div>
+        <div class="ps-pair"><div class="ps-pain"><div class="ps-label">Pain Point</div><div class="ps-dim">Usability</div><div class="ps-text">Pages too cluttered, poorly organized, hard to understand</div></div><div class="ps-arrow">→</div><div class="ps-fix"><div class="ps-label">Solution</div><div class="ps-text">Simplify UI, benchmark competitors; create Gate Academy for feature education</div></div></div>
+        <div class="ps-pair"><div class="ps-pain"><div class="ps-label">Pain Point</div><div class="ps-dim">Fees</div><div class="ps-text">Trading fees perceived as too high</div></div><div class="ps-arrow">→</div><div class="ps-fix"><div class="ps-label">Solution</div><div class="ps-text">VIP discount program (fees constrained by business strategy)</div></div></div>
+      </div>
+    </div>
+
+    <div class="case-section"><h4>Reflections</h4>
+      <div class="reflection-box">
+        <p>Cross-validating with behavioral logs (e.g., operation data) could strengthen findings, but crypto industry constraints prevented access.</p>
+        <p style="margin-top:0.75rem">Study limited to existing users — future research on churned and non-users could inform retention and acquisition strategies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE 2: USABILITY RESEARCH ============ -->
+<section class="case-detail" id="case2">
+  <div class="case-detail-inner">
+    <span class="case-back" onclick="showHome()">&#8592; Back to all cases</span>
+    <h2 class="case-hero-title">Breakthrough and Renewal: Optimizing Group Tour Product Information in the Post-Pandemic Era</h2>
+    <div class="case-meta">
+      <div class="case-meta-item"><label>Timeline</label><span>1.5 Months</span></div>
+      <div class="case-meta-item"><label>Role</label><span>UX Researcher &amp; Project Manager</span></div>
+      <div class="case-meta-item"><label>Methods</label><span>Usability Testing</span></div>
+      <div class="case-meta-item"><label>Company</label><span>Trip.com</span></div>
+      <div class="case-meta-item"><label>Stakeholders</label><span>Front-end team, Back-end team, Operations team in the Domestic Group Tour Department</span></div>
+    </div>
+
+    <div class="case-section"><h4>Research Background and Objectives</h4>
+      <div class="stat-row">
+        <div class="stat-item"><div class="stat-num">260%</div><div class="stat-label">Post-pandemic surge in group tour bookings</div></div>
+        <div class="stat-item"><div class="stat-num">285%</div><div class="stat-label">Increase in CS inquiries, straining support staff</div></div>
+      </div>
+      <ul>
+        <li>Goal: improve product display clarity to reduce CS volume, boost satisfaction, and strengthen competitiveness</li>
+      </ul>
+    </div>
+
+    <div class="case-section"><h4>Research Challenges</h4>
+      <ul>
+        <li><strong>Ambiguous Queries:</strong> Vague CS tickets made it hard to pinpoint core user needs</li>
+        <li><strong>Long Decision Cycle:</strong> Average 20-day booking cycle is hard to replicate in research</li>
+        <li><strong>Diverse Demographics:</strong> Different user groups show distinct patterns and preferences</li>
+      </ul>
+    </div>
+
+    <div class="case-section"><h4>Research Framework</h4>
+      <div class="process-flow">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-method">CS Ticket Analysis</div>
+          <div class="flow-output">Top 2 FAQs: "What's included in fees?" and "Differences between products A &amp; B?"</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-method">Research Hypotheses</div>
+          <div class="flow-output"><strong>Fees:</strong> Users may miss or find fee info confusing<br><strong>Products:</strong> Users may struggle to understand or compare differences</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-method">Usability Testing</div>
+          <div class="flow-output">User journey mapping &amp; pain point identification</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-section"><h4>Research Method: Usability Testing</h4>
+      <p style="margin-top:1rem"><strong style="color:var(--accent)">Samples &amp; Recruitment Criteria</strong></p>
+      <ul>
+        <li>6 participants recruited via EDM; plan to book group tours within 6 months; fees in top 3 priorities</li>
+        <li>Diverse mix: new/returning users, varied gender, age, destination, and group size</li>
+      </ul>
+      <p style="margin-top:1rem"><strong style="color:var(--accent)">Screening questions include:</strong></p>
+      <ul>
+        <li>Group tour plans in the next 6 months?</li>
+        <li>Intended destination?</li>
+        <li>Trip duration? (1-3 / 4-7 / 8-14 / 14+ days)</li>
+        <li>Number of travelers? (1 / 2 / 3-5 / 6-10 / 10+)</li>
+      </ul>
+    </div>
+
+    <div class="case-section"><h4>Usability Testing Steps</h4>
+      <ul>
+        <li><strong>1. Pre-task Interview (5 min):</strong> Understand destination preferences and key decision factors</li>
+        <li><strong>2. Task + Think-Aloud:</strong> Users independently select a group tour product on the app; capture real-time thoughts and confusion points</li>
+        <li><strong>3. Post-task Evaluation:</strong> SUS questionnaire + short interview on overall experience</li>
+      </ul>
+    </div>
+
+    <div class="case-section"><h4>Analysis and Synthesis Process</h4>
+      <div class="about-grid" style="gap:2rem;">
+        <div>
+          <p><strong style="color:var(--accent)">Quantitative Analysis</strong></p>
+          <ul>
+            <li><strong>Effectiveness:</strong> Can users successfully choose a product?</li>
+            <li><strong>Efficiency:</strong> Time and steps to complete the task</li>
+            <li><strong>Satisfaction:</strong> SUS score for subjective experience</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong style="color:var(--accent)">Qualitative Analysis</strong></p>
+          <ul>
+            <li><strong>Operational Obstacles:</strong> Identify barriers via frequent switching, long pauses, and search abandonments</li>
+            <li><strong>Questions &amp; Confusions:</strong> Catalog user questions during testing to uncover deeper needs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-section"><h4>Research Findings</h4>
+      <div class="highlight-box"><p>All 6 users completed the task (avg. 20 min), but <strong>SUS score averaged only 62</strong> — users reported feeling exhausted.</p></div>
+      <p style="margin-top:1.5rem"><strong>Top pain points:</strong></p>
+      <div class="pain-cards">
+        <div class="pain-card"><div class="pain-num">4/6</div><h5>Missing or inconsistent fee inclusions</h5><p>Fee info gaps caused distrust → users contacted CS for confirmation</p></div>
+        <div class="pain-card"><div class="pain-num">4/6</div><h5>Lengthy product information</h5><p>Too wordy → users skipped reading and called CS instead</p></div>
+        <div class="pain-card"><div class="pain-num">10+</div><h5>Inconvenient product comparison</h5><p>Avg. 10+ page switches to compare products — cumbersome and frustrating</p></div>
+      </div>
+    </div>
+
+    <div class="case-section"><h4>Improvement Measures</h4>
+      <ul>
+        <li><strong>1. Information Structuring:</strong> Converted 90% of product info into structured tables for better readability</li>
+        <li><strong>2. Information Consistency:</strong> Backend notifications for missing info; supplier accountability for errors; employee rewards for spotting mistakes</li>
+        <li><strong>3. Same-Screen Comparison:</strong> Added side-by-side product comparison — no more page-switching</li>
+      </ul>
+      <div class="phone-showcase">
+        <div class="phone-showcase-item">
+          <div class="phone-frame"><img src="images/structure.jpg" alt="Information Structuring example"></div>
+          <div class="phone-caption">Information Structuring</div>
+        </div>
+        <div class="phone-showcase-item">
+          <div class="phone-frame"><img src="images/comparison.jpg" alt="Same-Screen Comparison example"></div>
+          <div class="phone-caption">Same-Screen Comparison</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-section"><h4>Results</h4>
+      <div class="stat-row">
+        <div class="stat-item"><div class="stat-num">15–20%</div><div class="stat-label">Reduction in CS inquiries following the redesign</div></div>
+      </div>
+    </div>
+
+    <div class="case-section"><h4>Reflections</h4>
+      <div class="reflection-box">
+        <p>1. Study was scoped to CS ticket issues — real user scenarios may have other unvoiced problems worth exploring.</p>
+        <p style="margin-top:0.75rem">2. A follow-up usability test on the improved design would validate the changes and guide further iteration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE 3: COMPETITIVE ANALYSIS ============ -->
+<section class="case-detail" id="case3">
+  <div class="case-detail-inner">
+    <span class="case-back" onclick="showHome()">&#8592; Back to all cases</span>
+    <h2 class="case-hero-title">Train Ticket Product Competitive Analysis Framework</h2>
+    <div class="case-meta">
+      <div class="case-meta-item"><label>Company</label><span>Trip.com (Ctrip)</span></div>
+      <div class="case-meta-item"><label>Role</label><span>Customer Experience Manager</span></div>
+      <div class="case-meta-item"><label>Methods</label><span>Competitive Analysis &amp; Benchmarking</span></div>
+      <div class="case-meta-item"><label>Competitors</label><span>Tongcheng, 12306, Meituan, Fliggy, Zhixing, etc.</span></div>
+    </div>
+
+    <!-- Preparation -->
+    <div class="case-section"><h4>Preparation</h4>
+      <ul>
+        <li><strong>Competitors:</strong> Selected by market share — Ctrip ranked #2 after 12306. Example: Ctrip vs. Tongcheng Mini Program</li>
+        <li><strong>Devices:</strong> Major OS platforms (Android, iOS, Windows). Example: iOS</li>
+        <li><strong>Accounts:</strong> Both new and existing accounts tested. Example: existing account</li>
+        <li><strong>Test Date:</strong> June 26, 2021</li>
+      </ul>
+    </div>
+
+    <!-- Test Indicators - Journey Flow -->
+    <div class="case-section"><h4>Test Indicators</h4>
+      <p>14 indicators following the full user journey:</p>
+      <div class="journey-flow">
+        <div class="jf-step"><span class="jf-num">1</span><span class="jf-name">Product Discovery</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">2</span><span class="jf-name">Promotions</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">3</span><span class="jf-name">Search &amp; Filter</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">4</span><span class="jf-name">Info Disclosure</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">5</span><span class="jf-name">Booking &amp; Form</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">6</span><span class="jf-name">Seat Selection</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">7</span><span class="jf-name">Add-on Products</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">8</span><span class="jf-name">Ticket Grabbing</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">9</span><span class="jf-name">Payment</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">10</span><span class="jf-name">Seat Reservation</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">11</span><span class="jf-name">Notifications</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">12</span><span class="jf-name">Refund &amp; Change</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">13</span><span class="jf-name">On-board Service</span></div>
+        <div class="jf-arrow">→</div>
+        <div class="jf-step"><span class="jf-num">14</span><span class="jf-name">CS Service</span></div>
+      </div>
+    </div>
+
+    <!-- Secondary Indicators as Category Cards -->
+    <div class="case-section"><h4>Competitive Testing Indicator System — Secondary Indicators</h4>
+      <div class="cat-grid">
+        <div class="cat-card"><h6>🔍 Product Discovery</h6><div class="tag-pills"><span class="tag-pill">Baidu SEM</span><span class="tag-pill">Map Apps</span><span class="tag-pill">Weibo</span><span class="tag-pill">WeChat</span><span class="tag-pill">Alipay</span></div></div>
+        <div class="cat-card"><h6>🎁 Promotions</h6><div class="tag-pills"><span class="tag-pill">Variety</span><span class="tag-pill">Ease of Participation</span><span class="tag-pill">Ease of Use</span><span class="tag-pill">Discount Strength</span></div></div>
+        <div class="cat-card"><h6>🔎 Search &amp; Filter</h6><div class="tag-pills"><span class="tag-pill">Completeness</span><span class="tag-pill">Ease of Use</span><span class="tag-pill">Reliability</span><span class="tag-pill">Intelligence</span></div></div>
+        <div class="cat-card"><h6>📋 Info Disclosure</h6><div class="tag-pills"><span class="tag-pill">Comprehensive</span><span class="tag-pill">Reliable</span><span class="tag-pill">Key Info Visibility</span></div></div>
+        <div class="cat-card"><h6>📝 Booking &amp; Entry</h6><div class="tag-pills"><span class="tag-pill">Completeness</span><span class="tag-pill">Ease of Use</span></div></div>
+        <div class="cat-card"><h6>💺 Seat Selection</h6><div class="tag-pills"><span class="tag-pill">Completeness</span><span class="tag-pill">Cost-effectiveness</span></div></div>
+        <div class="cat-card"><h6>➕ Add-on Products</h6><div class="tag-pills"><span class="tag-pill">Reliability</span><span class="tag-pill">Cost-effectiveness</span></div></div>
+        <div class="cat-card"><h6>🎫 Ticket Grabbing</h6><div class="tag-pills"><span class="tag-pill">Completeness</span><span class="tag-pill">Reliability</span><span class="tag-pill">Cost-effectiveness</span></div></div>
+        <div class="cat-card"><h6>💳 Payment</h6><div class="tag-pills"><span class="tag-pill">Reliability</span><span class="tag-pill">Convenience</span></div></div>
+        <div class="cat-card"><h6>🎟️ Reservation</h6><div class="tag-pills"><span class="tag-pill">Reliability</span><span class="tag-pill">Convenience</span></div></div>
+        <div class="cat-card"><h6>↩️ Refund &amp; Change</h6><div class="tag-pills"><span class="tag-pill">Refundable Ease</span><span class="tag-pill">Failure Reason Display</span></div></div>
+        <div class="cat-card"><h6>🔔 Notifications</h6><div class="tag-pills"><span class="tag-pill">Reliability</span><span class="tag-pill">Convenience</span></div></div>
+        <div class="cat-card"><h6>🚂 On-board Service</h6><div class="tag-pills"><span class="tag-pill">Service Richness</span><span class="tag-pill">Booking Ease</span><span class="tag-pill">Discounts</span></div></div>
+        <div class="cat-card"><h6>🎧 Customer Service</h6><div class="tag-pills"><span class="tag-pill">Efficiency</span><span class="tag-pill">Entry Access</span><span class="tag-pill">Quality</span></div></div>
+      </div>
+    </div>
+
+    <!-- Scoring Standard -->
+    <div class="case-section"><h4>Scoring Standard</h4>
+      <p>Competitors ranked per indicator (5 = best, 1 = worst). Total = weighted sum. Three weight methods:</p>
+      <div class="method-cards">
+        <div class="method-card"><div class="method-icon">📊</div><h6>User Research</h6><div class="method-desc">Derive weights from user data</div><div class="method-eg">e.g. NPS promoter + detractor rates</div></div>
+        <div class="method-card"><div class="method-icon">🧠</div><h6>Expert Panel</h6><div class="method-desc">Expert consensus method</div><div class="method-eg">e.g. Delphi technique</div></div>
+        <div class="method-card"><div class="method-icon">🤝</div><h6>Stakeholder Interviews</h6><div class="method-desc">Leadership input</div><div class="method-eg">e.g. Business, product, executive leads</div></div>
+      </div>
+    </div>
+
+    <!-- Test Example: Ticket Grabbing - Visual Comparison -->
+    <div class="case-section"><h4>Test Example: Ticket Grabbing</h4>
+
+      <!-- Dimension 1: Feature Completeness -->
+      <div class="comp-dimension">
+        <div class="comp-dim-header">Feature Completeness</div>
+
+        <div class="comp-sub-label">Grabbing Methods</div>
+        <div class="comp-grid">
+          <div class="comp-row"><div class="comp-feature">Night grabbing</div><div class="comp-vs"><span class="comp-tag win">Ctrip ✓</span><span class="comp-tag lose">Tongcheng ✗</span></div></div>
+          <div class="comp-row"><div class="comp-feature">Guaranteed grabbing</div><div class="comp-vs"><span class="comp-tag lose">Ctrip ✗</span><span class="comp-tag win">Tongcheng ✓</span></div></div>
+          <div class="comp-row"><div class="comp-feature">Dual-channel (waitlist + monitoring)</div><div class="comp-vs"><span class="comp-tag tie">Tie — Both available</span></div></div>
+          <div class="comp-row"><div class="comp-feature">Worry-free grab service</div><div class="comp-vs"><span class="comp-tag win">Ctrip ✓</span><span class="comp-tag lose">Tongcheng ✗</span></div></div>
+        </div>
+
+        <div class="comp-sub-label">Acceleration Methods</div>
+        <div class="comp-grid">
+          <div class="comp-row"><div class="comp-feature">Friend-assisted acceleration</div><div class="comp-vs"><span class="comp-tag lose">Ctrip: 7 friends for ¥26</span><span class="comp-tag win">Tongcheng: 1 friend for +22% rate</span></div></div>
+          <div class="comp-row"><div class="comp-feature">Purchase acceleration packs</div><div class="comp-vs"><span class="comp-tag tie">Tie — Both available</span></div></div>
+        </div>
+
+        <div class="comp-sub-label">Grab Settings</div>
+        <div class="comp-grid">
+          <div class="comp-row"><div class="comp-feature">Deadline options</div><div class="comp-vs"><span class="comp-tag neutral">Ctrip: 25min–3hr</span><span class="comp-tag neutral">Tongcheng: 1hr–2days</span></div></div>
+          <div class="comp-row"><div class="comp-feature">Multi dates/trains/seats</div><div class="comp-vs"><span class="comp-tag tie">Tie — Similar coverage</span></div></div>
+        </div>
+
+        <div class="comp-sub-label">Alternative Recommendations</div>
+        <div class="comp-grid">
+          <div class="comp-row"><div class="comp-feature">Pre-grab: No-grab alternatives</div><div class="comp-vs"><span class="comp-tag lose">Ctrip: Hidden entry, poor suggestions</span><span class="comp-tag win">Tongcheng: Prominent + popup</span></div></div>
+          <div class="comp-row"><div class="comp-feature">Post-grab: Cross-station routes</div><div class="comp-vs"><span class="comp-tag win">Ctrip: 6 routes</span><span class="comp-tag lose">Tongcheng: 1 route</span></div></div>
+        </div>
+      </div>
+
+      <!-- Dimension 2: Reliability -->
+      <div class="comp-dimension">
+        <div class="comp-dim-header">Reliability</div>
+        <div class="comp-grid">
+          <div class="comp-row"><div class="comp-feature">Default multi-train selection</div><div class="comp-vs"><span class="comp-tag tie">Tie — Neither does</span></div></div>
+          <div class="comp-row"><div class="comp-feature">Success rate display</div><div class="comp-vs"><span class="comp-tag neutral">Ctrip: High/Med/Low</span><span class="comp-tag neutral">Tongcheng: Percentage</span></div></div>
+          <div class="comp-row"><div class="comp-feature">Default privilege usage</div><div class="comp-vs"><span class="comp-tag neutral">Ctrip: Auto-activates</span><span class="comp-tag neutral">Tongcheng: N/A</span></div></div>
+        </div>
+      </div>
+
+      <!-- Dimension 3: Cost-effectiveness -->
+      <div class="comp-dimension">
+        <div class="comp-dim-header">Cost-effectiveness</div>
+        <div class="comp-grid">
+          <div class="comp-row"><div class="comp-feature">Grab product pricing vs. success rate</div><div class="comp-vs"><span class="comp-tag neutral">Pending further testing</span></div></div>
+          <div class="comp-row"><div class="comp-feature">Friend invites vs. success rate boost</div><div class="comp-vs"><span class="comp-tag neutral">Pending further testing</span></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============ CASE 4: NPS RESEARCH ============ -->
+<section class="case-detail" id="case4">
+  <div class="case-detail-inner">
+    <span class="case-back" onclick="showHome()">&#8592; Back to all cases</span>
+    <h2 class="case-hero-title">Quarterly NPS Research — Trip.com Group</h2>
+    <div class="case-meta">
+      <div class="case-meta-item"><label>Company</label><span>Trip.com (Ctrip)</span></div>
+      <div class="case-meta-item"><label>Role</label><span>Customer Experience Manager</span></div>
+      <div class="case-meta-item"><label>Scope</label><span>Multiple BUs (Flights, Hotels, Train Tickets, Group Tours, Car Rental, Finance, etc.)</span></div>
+      <div class="case-meta-item"><label>Frequency</label><span>Quarterly</span></div>
+      <div class="case-meta-item"><label>Methods</label><span>Phone Interview &amp; NPS Analysis</span></div>
+    </div>
+
+    <div class="case-section"><h4>Overview</h4>
+      <ul>
+        <li>Led quarterly NPS research across <strong>flights, hotels, train tickets, group tours, car rental, and finance</strong></li>
+        <li>End-to-end ownership: survey design → fieldwork → analysis → stakeholder reporting</li>
+        <li>Example below: <strong>Domestic Hotel, Q3 2019</strong></li>
+      </ul>
+    </div>
+
+    <div class="case-section"><h4>Research Subjects &amp; Methods</h4>
+      <div class="info-cards">
+        <div class="info-card"><div class="info-label">Target</div><div class="info-value">Domestic hotel bookers<br><span style="font-size:0.75rem;color:var(--text-muted)">Jun 20 – Sep 11, 2019</span></div></div>
+        <div class="info-card"><div class="info-label">Method</div><div class="info-value">Phone Interview</div></div>
+        <div class="info-card"><div class="info-label">Fieldwork</div><div class="info-value">Jul 1 – Sep 20, 2019</div></div>
+        <div class="info-card"><div class="info-label">Samples</div><div class="info-value" style="font-family:'Raleway',sans-serif;font-size:1.5rem;color:var(--accent);">1,901</div></div>
+        <div class="info-card"><div class="info-label">Success Rate</div><div class="info-value" style="font-family:'Raleway',sans-serif;font-size:1.5rem;color:var(--accent);">62%</div></div>
+      </div>
+    </div>
+
+    <div class="case-section"><h4>Survey Questionnaire</h4>
+      <div class="decision-tree">
+        <div class="dt-root">Q1: How likely to recommend? (0–10)</div>
+        <div class="dt-connector"></div>
+        <div class="dt-branches">
+          <div class="dt-branch"><div class="dt-branch-box"><div class="dt-score">Score 9–10 (Promoters)</div><div class="dt-q"><strong>Q2:</strong> Why would you recommend?</div></div></div>
+          <div class="dt-branch"><div class="dt-branch-box"><div class="dt-score">Score 7–8 (Passives)</div><div class="dt-q" style="color:var(--text-muted);font-style:italic;">Skip to Q4</div></div></div>
+          <div class="dt-branch"><div class="dt-branch-box"><div class="dt-score">Score 0–6 (Detractors)</div><div class="dt-q"><strong>Q3:</strong> Why would you NOT recommend?</div></div></div>
+        </div>
+        <div class="dt-merge">
+          <div class="dt-merge-box"><strong>Q4:</strong> What areas could be further improved?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-section"><h4>Coding Framework</h4>
+      <p>Open-ended responses coded into 21 indicators across the full customer journey:</p>
+      <div class="journey-groups">
+        <div class="journey-group"><h6>🔍 Hotel Selection</h6><ul>
+          <li>Hotel Variety — selection range, city coverage</li>
+          <li>Hotel Quality — hygiene, location, facilities, dining</li>
+          <li>Hotel Information — accuracy, photos, status</li>
+          <li>Review Information — quantity &amp; quality</li>
+        </ul></div>
+        <div class="journey-group"><h6>📱 Booking &amp; Payment</h6><ul>
+          <li>Booking Convenience — methods, extended-stay</li>
+          <li>Product Usability — filters, search, UI layout</li>
+          <li>Payment — convenience, policies</li>
+          <li>Order Confirmation — speed, non-confirmation</li>
+        </ul></div>
+        <div class="journey-group"><h6>🏨 Stay Experience</h6><ul>
+          <li>Room Availability — updates, check-in issues</li>
+          <li>Flash Stay — coverage, convenience, rules</li>
+        </ul></div>
+        <div class="journey-group"><h6>🎧 Service &amp; Support</h6><ul>
+          <li>Ctrip CS — attitude, quality, efficiency</li>
+          <li>Refund &amp; Change — cancellation, fees, process</li>
+          <li>Invoice/Receipt — types, operations</li>
+        </ul></div>
+        <div class="journey-group"><h6>💰 Pricing &amp; Promos</h6><ul>
+          <li>Price — competitiveness, fluctuation</li>
+          <li>Promotions — cashback, discounts</li>
+          <li>Membership — Ctrip benefits</li>
+        </ul></div>
+        <div class="journey-group"><h6>💭 Perception &amp; Loyalty</h6><ul>
+          <li>Overall Experience — positive/negative feelings</li>
+          <li>Brand — loyalty, trust, credibility</li>
+          <li>Competitors — preference, usage</li>
+          <li>Habit — recommendation tendency</li>
+          <li>Other — insurance, ancillary products, etc.</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="case-section"><h4>Overall NPS Trend — Domestic Hotel (Q1 2016 – Q3 2019)</h4>
+      <p><strong>Steady upward trend over 15 quarters</strong> — NPS grew from 23.6% to 48.8%:</p>
+      <div style="margin:2rem 0;padding:2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;">
+        <canvas id="npsChart" style="width:100%;height:380px;"></canvas>
+      </div>
+      <div class="highlight-box">
+        <p><strong>Q3 2019 NPS: 48.8%</strong> — YoY +11.6%, QoQ +1.3%. Promoters: 57.0%, Detractors: 8.2%.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  const data = [
+    {q:"Q1 '16", pro:41.7, det:-18.1, nps:23.6},
+    {q:"Q2 '16", pro:43.9, det:-18.7, nps:25.2},
+    {q:"Q3 '16", pro:44.3, det:-13.5, nps:30.8},
+    {q:"Q4 '16", pro:45.8, det:-10.9, nps:34.9},
+    {q:"Q1 '17", pro:49.7, det:-12.5, nps:37.2},
+    {q:"Q2 '17", pro:52.3, det:-10.4, nps:41.9},
+    {q:"Q3 '17", pro:48.9, det:-12.7, nps:36.2},
+    {q:"Q4 '17", pro:49.9, det:-13.3, nps:36.6},
+    {q:"Q1 '18", pro:53.7, det:-11.8, nps:41.9},
+    {q:"Q2 '18", pro:50.4, det:-12.2, nps:38.2},
+    {q:"Q3 '18", pro:49.5, det:-12.3, nps:37.2},
+    {q:"Q4 '18", pro:52.4, det:-10.3, nps:42.1},
+    {q:"Q1 '19", pro:53.4, det:-9.7, nps:43.8},
+    {q:"Q2 '19", pro:55.6, det:-8.1, nps:47.5},
+    {q:"Q3 '19", pro:57.0, det:-8.2, nps:48.8}
+  ];
+
+  function drawChart() {
+    const canvas = document.getElementById('npsChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = 380 * dpr;
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = '380px';
+    ctx.scale(dpr, dpr);
+
+    const W = rect.width, H = 380;
+    const pad = {top:40, right:30, bottom:60, left:55};
+    const cW = W - pad.left - pad.right;
+    const cH = H - pad.top - pad.bottom;
+
+    // Background
+    ctx.fillStyle = '#1e2029';
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 5; i++) {
+      const y = pad.top + (cH / 5) * i;
+      ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+    }
+
+    const n = data.length;
+    const gap = cW / (n - 1);
+
+    // Helper
+    function xPos(i) { return pad.left + i * gap; }
+    function yPos(v) { return pad.top + cH - (v / 60) * cH; }
+
+    // Gradient fill under NPS line
+    const grad = ctx.createLinearGradient(0, yPos(50), 0, yPos(0));
+    grad.addColorStop(0, 'rgba(201,168,124,0.25)');
+    grad.addColorStop(1, 'rgba(201,168,124,0)');
+    ctx.beginPath();
+    ctx.moveTo(xPos(0), yPos(data[0].nps));
+    for (let i = 1; i < n; i++) ctx.lineTo(xPos(i), yPos(data[i].nps));
+    ctx.lineTo(xPos(n-1), yPos(0));
+    ctx.lineTo(xPos(0), yPos(0));
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // NPS line
+    ctx.beginPath();
+    ctx.moveTo(xPos(0), yPos(data[0].nps));
+    for (let i = 1; i < n; i++) ctx.lineTo(xPos(i), yPos(data[i].nps));
+    ctx.strokeStyle = '#c9a87c';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Promoter line
+    ctx.beginPath();
+    ctx.moveTo(xPos(0), yPos(data[0].pro));
+    for (let i = 1; i < n; i++) ctx.lineTo(xPos(i), yPos(data[i].pro));
+    ctx.strokeStyle = 'rgba(100,200,140,0.7)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4,3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Detractor line (plot absolute value)
+    ctx.beginPath();
+    ctx.moveTo(xPos(0), yPos(Math.abs(data[0].det)));
+    for (let i = 1; i < n; i++) ctx.lineTo(xPos(i), yPos(Math.abs(data[i].det)));
+    ctx.strokeStyle = 'rgba(224,96,96,0.7)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4,3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // NPS dots + labels
+    ctx.fillStyle = '#c9a87c';
+    ctx.font = '11px DM Sans, sans-serif';
+    ctx.textAlign = 'center';
+    for (let i = 0; i < n; i++) {
+      const x = xPos(i), y = yPos(data[i].nps);
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI*2); ctx.fill();
+      if (i % 2 === 0 || i === n-1) {
+        ctx.fillStyle = '#e8e6e3';
+        ctx.fillText(data[i].nps.toFixed(1) + '%', x, y - 12);
+        ctx.fillStyle = '#c9a87c';
+      }
+    }
+
+    // X axis labels
+    ctx.fillStyle = '#6b6a68';
+    ctx.font = '10px DM Sans, sans-serif';
+    ctx.textAlign = 'center';
+    for (let i = 0; i < n; i++) {
+      ctx.save();
+      ctx.translate(xPos(i), H - pad.bottom + 18);
+      ctx.rotate(-0.4);
+      ctx.fillText(data[i].q, 0, 0);
+      ctx.restore();
+    }
+
+    // Y axis labels
+    ctx.fillStyle = '#6b6a68';
+    ctx.textAlign = 'right';
+    ctx.font = '10px DM Sans, sans-serif';
+    for (let i = 0; i <= 5; i++) {
+      const v = i * 12;
+      ctx.fillText(v + '%', pad.left - 8, yPos(v) + 4);
+    }
+
+    // Legend
+    const lx = pad.left + 10, ly = pad.top + 8;
+    ctx.font = '11px DM Sans, sans-serif';
+
+    ctx.fillStyle = '#c9a87c';
+    ctx.fillRect(lx, ly, 16, 3);
+    ctx.fillText('NPS', lx + 38, ly + 5);
+
+    ctx.fillStyle = 'rgba(100,200,140,0.7)';
+    ctx.setLineDash([4,3]);
+    ctx.beginPath(); ctx.moveTo(lx + 70, ly+1.5); ctx.lineTo(lx+86, ly+1.5); ctx.strokeStyle='rgba(100,200,140,0.7)'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#9b9a97';
+    ctx.textAlign = 'left';
+    ctx.fillText('Promoter %', lx + 90, ly + 5);
+
+    ctx.setLineDash([4,3]);
+    ctx.beginPath(); ctx.moveTo(lx + 170, ly+1.5); ctx.lineTo(lx+186, ly+1.5); ctx.strokeStyle='rgba(224,96,96,0.7)'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillText('Detractor %', lx + 190, ly + 5);
+  }
+
+  // Wait for case to become visible, then draw
+  const observer = new MutationObserver(function() {
+    const el = document.getElementById('case4');
+    if (el && el.classList.contains('active')) {
+      setTimeout(drawChart, 100);
+    }
+  });
+  observer.observe(document.body, {subtree: true, attributes: true, attributeFilter: ['class']});
+
+  // Also handle resize
+  window.addEventListener('resize', function() {
+    if (document.getElementById('case4') && document.getElementById('case4').classList.contains('active')) {
+      drawChart();
+    }
+  });
+})();
+</script>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--bg-secondary);">
+  <div class="section-inner">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Background &amp; Skills</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Results-oriented UX Researcher with 6+ years of experience leading comprehensive user research initiatives across multiple domains.</p>
+        <p>Proven success in collaborating with cross-functional teams, conducting mixed-method research, and transforming insights into actionable strategies.</p>
+        <p style="margin-top:1rem;">I believe we're entering an era where understanding users matters more than writing code. With AI lowering the barrier to build, the real competitive advantage lies in knowing <em>what</em> to build and <em>why</em> — and that's exactly what UX researchers do best.</p>
+        <div class="edu-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0;">
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;">
+            <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:0.4rem;">MSc</div>
+            <div style="font-size:0.95rem;color:var(--text-primary);font-weight:500;">Social Research Methods</div>
+            <div style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.25rem;">London School of Economics and Political Science</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;">
+            <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:0.4rem;">BA</div>
+            <div style="font-size:0.95rem;color:var(--text-primary);font-weight:500;">Linguistics and Sociology</div>
+            <div style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.25rem;">University of Manchester · Dean's Award</div>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <span>Survey</span><span>In-depth Interview</span><span>NPS Research</span><span>Usability Testing</span><span>AB Testing</span>
+          <span>Usability Heuristic Evaluation</span><span>Competitive Analysis</span><span>SPSS Statistics</span>
+          <span>Discourse Analysis</span><span>Card Sorting</span>
+        </div>
+        <p style="margin-top:1.5rem"><strong>Languages:</strong> Fluent English &bull; Native Mandarin Chinese</p>
+      </div>
+      <div class="experience-list">
+        <div class="exp-item"><div class="exp-date">Jan 2023 — Jul 2024</div><h4>User Experience Researcher</h4><div class="exp-company">Trip.com Group Ltd (Ctrip)</div></div>
+        <div class="exp-item"><div class="exp-date">Oct 2021 — Sep 2022</div><h4>Senior User Researcher</h4><div class="exp-company">Gate.io</div></div>
+        <div class="exp-item"><div class="exp-date">Dec 2019 — Aug 2021</div><h4>Customer Experience Manager</h4><div class="exp-company">Trip.com Group Ltd (Ctrip)</div></div>
+        <div class="exp-item"><div class="exp-date">Feb 2017 — Oct 2019</div><h4>Market Research Project Manager</h4><div class="exp-company">Horizon Research Consultancy Group</div></div>
+        <div class="exp-item"><div class="exp-date">Oct 2016 — Jan 2017</div><h4>Social Listening Intern</h4><div class="exp-company">NielsenIQ</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2 class="section-title">Let's work together</h2>
+  <p>I'm currently based in Sydney and open to UX research opportunities.</p>
+  <div class="contact-links">
+    <a id="email-link">casschen912&#64;gmail.com</a>
+    <a href="tel:+61430675826">0430 675 826</a>
+  </div>
+</section>
+
+<footer><p>&copy; 2026 Jiabo Chen. Designed with care.</p></footer>
+
+<script>
+// Set email links dynamically to avoid obfuscation
+(function(){
+  var u='casschen912';var d='gmail.com';var e=u+'@'+d;
+  var el=document.getElementById('email-link');
+  if(el){el.href='mai'+'lto:'+e;el.textContent=e;}
+})();
+function showCase(id) {
+  document.getElementById('work').style.display = 'none';
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('about').style.display = 'none';
+  document.querySelectorAll('.case-detail').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0 });
+}
+function showHome(e) {
+  if (e) e.preventDefault();
+  document.querySelectorAll('.case-detail').forEach(el => el.classList.remove('active'));
+  document.getElementById('work').style.display = '';
+  document.getElementById('home').style.display = '';
+  document.getElementById('about').style.display = '';
+  var hash = e ? (e.target.getAttribute('href') || '#home') : '#work';
+  if (hash.startsWith('#')) {
+    var target = document.querySelector(hash);
+    if (target) setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth' }); }, 50);
+  }
+}
+</script>
+</body>
+</html>
